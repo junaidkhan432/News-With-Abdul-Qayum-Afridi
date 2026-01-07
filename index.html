@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Abdul Qayyum Afridi | Professional News Network</title>
+
+<style>
+body{
+    margin:0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:#f2f2f2;
+    color:#333;
+}
+
+/* Header */
+.header{
+    background:#111;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+.header h1{
+    margin:0;
+    font-size:38px;
+}
+.header p{
+    margin:5px 0 0;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+/* Navbar */
+.navbar{
+    background:#b30000;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:12px;
+}
+.navbar a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+}
+.navbar a:hover{
+    text-decoration:underline;
+}
+
+/* Breaking News */
+.ticker{
+    background:#000;
+    color:#fff;
+    padding:10px;
+    overflow:hidden;
+    white-space:nowrap;
+}
+.ticker span{
+    display:inline-block;
+    padding-left:100%;
+    animation:ticker 15s linear infinite;
+}
+@keyframes ticker{
+    from{transform:translateX(0);}
+    to{transform:translateX(-100%);}
+}
+
+/* Layout */
+.container{
+    display:flex;
+    padding:20px;
+}
+.main{
+    flex:3;
+    margin-right:20px;
+}
+.sidebar{
+    flex:1;
+    background:white;
+    padding:15px;
+}
+
+/* News Cards */
+.news-card{
+    background:white;
+    padding:15px;
+    margin-bottom:15px;
+    border-left:4px solid #b30000;
+}
+.news-card h3{
+    margin-top:0;
+    color:#b30000;
+}
+
+/* Controls */
+.controls{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+.controls input{
+    padding:8px;
+    width:60%;
+}
+.controls select{
+    padding:8px;
+}
+
+/* Sidebar */
+.sidebar h3{
+    border-bottom:2px solid #b30000;
+    padding-bottom:5px;
+}
+.sidebar p{
+    font-size:14px;
+}
+
+/* Footer */
+.footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h1>Abdul Qayyum Afridi</h1>
+    <p>Trusted • Independent • Professional Journalism</p>
+</div>
+
+<!-- Navigation -->
+<div class="navbar">
+    <a href="#">Home</a>
+    <a href="#">National</a>
+    <a href="#">International</a>
+    <a href="#">Politics</a>
+    <a href="#">Sports</a>
+    <a href="#">Contact</a>
+</div>
+
+<!-- Breaking News Ticker -->
+<div class="ticker">
+    <span id="breakingText">Breaking News: Pakistan strengthens economic reforms | Security forces ensure national stability | Global leaders discuss climate change</span>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+
+    <div class="main">
+
+        <!-- Controls -->
+        <div class="controls">
+            <input type="text" id="search" placeholder="Search news...">
+            <select id="category">
+                <option value="all">All</option>
+                <option value="national">National</option>
+                <option value="international">International</option>
+                <option value="sports">Sports</option>
+            </select>
+        </div>
+
+        <!-- News -->
+        <div class="news-card" data-category="national">
+            <h3>National News</h3>
+            <p>Government announces new economic policies to stabilize inflation and support local industries.</p>
+        </div>
+
+        <div class="news-card" data-category="international">
+            <h3>International News</h3>
+            <p>World leaders gather to address global peace, security challenges, and climate concerns.</p>
+        </div>
+
+        <div class="news-card" data-category="sports">
+            <h3>Sports News</h3>
+            <p>Pakistan cricket team shows strong performance ahead of upcoming international series.</p>
+        </div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3>Live Update</h3>
+        <p id="time"></p>
+        <h3>Editor’s Note</h3>
+        <p>We are committed to delivering accurate, unbiased, and timely news to our audience.</p>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p>© 2026 Abdul Qayyum Afridi News Network | All Rights Reserved</p>
+</div>
+
+<!-- JavaScript -->
+<script>
+// Live Time
+function updateTime(){
+    const now = new Date();
+    document.getElementById("time").innerText =
+        "Current Time: " + now.toLocaleString();
+}
+setInterval(updateTime,1000);
+updateTime();
+
+// Category Filter
+document.getElementById("category").addEventListener("change", function(){
+    const value = this.value;
+    document.querySelectorAll(".news-card").forEach(card=>{
+        card.style.display =
+            (value==="all" || card.dataset.category===value)
+            ? "block" : "none";
+    });
+});
+
+// Search
+document.getElementById("search").addEventListener("keyup", function(){
+    const text = this.value.toLowerCase();
+    document.querySelectorAll(".news-card").forEach(card=>{
+        card.style.display =
+            card.innerText.toLowerCase().includes(text)
+            ? "block" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
